@@ -1,0 +1,35 @@
+/* ============ LOADING ICON ============
+   A small ball bouncing on a line. js/loader.js decides when and where it shows:
+   only when something is really taking time. */
+.ld { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .25s ease-out; --ld-line: #efe6d4; --ld-ball: #f4c247; }
+.ld.is-on { opacity: 1; }
+.ld svg { display: block; width: clamp(44px, 26%, 72px); height: auto; overflow: visible; }
+.ld__floor { fill: var(--ld-line); transform-origin: 50px 88px; animation: ld-floor .5s cubic-bezier(.33, .67, .67, 1) infinite alternate; }
+.ld__up { animation: ld-up .5s cubic-bezier(.33, .67, .67, 1) infinite alternate; } /* slow at the top, fast at the floor */
+.ld__ball { fill: var(--ld-ball); transform-origin: 50px 85px; animation: ld-squash .5s ease-out infinite alternate; }
+@keyframes ld-up { to { transform: translateY(-48px); } }
+@keyframes ld-squash { 0% { transform: scale(1.16, .84); } 22%, 100% { transform: scale(1); } }
+@keyframes ld-floor { to { transform: scaleX(.5); opacity: .35; } }
+.ld-box { position: relative; }
+/* cream boxes in light mode, and the yellow first screen */
+html[data-mode="light"] :is(.ld--page, .vcard__pic > .ld, .shoot__pic > .ld, .still > .ld, .snap__pic > .ld, .vpanel__frames .ld, .film-media > .ld, .media > .ld) { --ld-line: #0e0c0a; --ld-ball: #dc9a12; }
+.hero__media > .ld, html[data-mode="light"] .hero__media > .ld { --ld-line: #0e0c0a; --ld-ball: #fff6e2; }
+/* a page opened by a direct link, before it is ready (after 1.2s, the same wait as in js/loader.js) */
+.ld--page { position: fixed; z-index: 5; display: none; }
+.ld--page svg { width: 72px; }
+.deep body:not(.is-ready) > .ld--page { display: grid; animation: ld-in .25s 1.2s forwards, ld-out 1ms 3s forwards; }
+@keyframes ld-in { to { opacity: 1; } }
+@keyframes ld-out { to { opacity: 0; } }
+/* full screen photos */
+.lightbox > .ld { position: absolute; }
+.lightbox > .ld svg { width: 72px; }
+.lightbox.is-waiting .lightbox__fig { opacity: .2; }
+.lightbox__fig { transition: opacity .25s; }
+/* less motion: the ball rests on the line and softly fades in and out */
+@media (prefers-reduced-motion: reduce) {
+  .ld__up, .ld__floor { animation: none; }
+  .ld__ball { animation: ld-breathe 2s ease-in-out infinite; }
+}
+@keyframes ld-breathe { 50% { opacity: .25; } }
+/* over a film still: a soft shade, so the icon stays clear */
+.loop.is-film > .ld { background: rgba(14, 12, 10, .55); }

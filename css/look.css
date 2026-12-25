@@ -1,0 +1,71 @@
+/* ============ TWO VERSIONS OF THE SITE ============
+   the question before the opening, the button that switches, and the soft fade between them (js/look.js) */
+html:not([data-look="hire"]) :is(.lb, #hireCards) { display: none; }
+
+/* the button beside light / dark: it names the version it takes you to */
+.look-btn { width: 40px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+.look-btn svg { flex: none; }
+/* WhatsApp, version and light / dark: the same 10px between all three */
+.hud .look-btn { --g: clamp(14px, 2vw, 26px); margin-inline: calc(10px - var(--g)); }
+@media (min-width: 721px) and (max-width: 900px) { .hud .look-btn { --g: 13px; } }
+:is(.look-btn, .drawer__look) .is-cool, html[data-look="hire"] :is(.look-btn, .drawer__look) .is-hire { display: none; }
+html[data-look="hire"] :is(.look-btn, .drawer__look) .is-cool { display: inline; }
+html[data-look="hire"] .look-btn svg.is-cool { display: block; }
+.look-btn span { display: none !important; } /* only the icon, like light / dark; the name shows when the mouse rests on it */
+@media (max-width: 720px) { .look-btn { width: 44px; } }
+.drawer__look { margin: 18px 0 0; min-height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; color: var(--paper); font-family: var(--f-display); font-weight: 500; font-size: 16px; letter-spacing: -.01em; text-decoration: underline 1px; text-underline-offset: 6px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); cursor: var(--hand); }
+@media (min-width: 721px) { .drawer__look { display: none; } }
+
+/* the fade between the versions */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: ease; }
+html.switched .lb__frame { animation: none !important; } /* the photo frame only opens on a fresh visit */
+
+/* the question: it is asked over the hero photo, which stays where it is; "cool version" fades the name and the rest in */
+.ask { display: none; }
+html.asking body { overflow: hidden; }
+html.asking .ask { position: fixed; inset: 0; z-index: 140; display: flex; flex-direction: column; justify-content: center; padding: 32px max(calc(var(--gutter) + 8px), env(safe-area-inset-right, 0px)) 32px max(calc(var(--gutter) + 8px), env(safe-area-inset-left, 0px)); color: #14110d; outline: 0; transition: opacity .3s ease-out; }
+html.asking:not(.leaving) :is(.hero__content, .hud--top, .thirds) { opacity: 0; }
+@media (min-width: 721px) { html.asking:not(.leaving) .hero__shade { opacity: 0; } }
+html.asking :is(.hero__content, .hud--top, .thirds, .hero__shade) { transition: opacity .6s ease-out; }
+html.asking.leaving .ask { transition-duration: .2s; }
+html.asking.leaving :is(.hero__content, .hud--top, .thirds) { transition-delay: .2s; } /* the question leaves before the name comes in */
+html.asking .ask.is-off { opacity: 0; pointer-events: none; }
+.ask__q { margin: 0 0 14px; font-family: var(--f-display); font-weight: 500; font-size: 17px; line-height: 1.4; letter-spacing: -.02em; }
+.ask__two { display: grid; justify-items: start; gap: 2px; }
+/* the two names are arrow links like the others on the site, only bigger: line under the words, arrow up to the corner, and on a click it flies off and returns, the same as @alt.druv on the home page */
+.ask__b { display: inline-flex; align-items: center; gap: .4em; min-height: 48px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font-family: var(--f-display); font-weight: 600; font-size: clamp(34px, 3.5vw, 56px); line-height: 1.2; letter-spacing: -.05em; white-space: nowrap; -webkit-tap-highlight-color: transparent; cursor: var(--hand); transform-origin: 0 50%; transition: scale .5s cubic-bezier(.34, 1.56, .64, 1); }
+.ask__b .go__a { width: .7em !important; height: .545em !important; }
+.ask__b .go__t { background-size: 0 .055em; }
+@media (hover: hover) { .ask__b:hover .go__t { background-size: 100% .055em; transform: translateX(2px); } }
+.ask__b:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 2px; }
+.ask__b:focus-visible .go__t { background-size: 100% .055em; }
+.ask__b:active { scale: .95; transition-duration: .12s; }
+.ask__b.is-go > .go__t { animation-name: ask-line; }
+@keyframes ask-line { 0% { background-size: 100% .055em; background-position: 100% 100%; } 42% { background-size: 0 .055em; background-position: 100% 100%; } 43% { background-size: 0 .055em; background-position: 0 100%; } 100% { background-size: 100% .055em; background-position: 0 100%; } }
+/* phones: the words stand under the photo, where the name comes in after, so they are light; a click flashes gold */
+@media (max-width: 720px) {
+  html.asking .ask { color: #efe6d4; justify-content: flex-end; padding-bottom: max(22svh, 120px); }
+  .ask__b--cool { color: #f4c247; }
+  .ask__b { font-size: clamp(30px, 9vw, 44px); }
+  .ask__b--hire.is-go { animation: go-gold .7s var(--ease-out); }
+}
+html.asking .cursor { display: none; } /* the yellow mouse dot washes out dark letters on yellow */
+@media (prefers-reduced-motion: reduce) { .ask, .ask__b { transition: none; } }
+/* upright tablets: nothing of the page below shows under the question */
+html.asking:not(.leaving) #view-home > :not(.hero) { visibility: hidden; }
+/* big screens: the photo runs on to the bottom of the window at the same size, so nothing moves when a version is picked */
+@media (min-width: 721px) {
+  html.asking:not(.leaving) .hero { overflow: clip visible; }
+  html.asking:not(.leaving) .hero__media { overflow: visible; }
+  html.asking:not(.leaving) .hero__media > img { height: auto; min-height: 100%; aspect-ratio: 16 / 9; }
+}
+/* upright tablets: like phones, light words at the bottom, where the photo melts into the dark */
+@media (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  html.asking .ask { color: #efe6d4; justify-content: flex-end; padding-bottom: 9svh; }
+  .ask__b { font-size: 44px; }
+  .ask__b--cool { color: #f4c247; }
+  .ask__b--hire.is-go { animation: go-gold .7s var(--ease-out); }
+  html.asking .ask::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 44%, #0e0c0a 72%); }
+  html[data-mode="light"].asking .ask::before { background: linear-gradient(180deg, transparent 44%, #331505 72%); }
+}
+@media (min-width: 721px) and (min-aspect-ratio: 1/1) { html.asking:not(.leaving), html.asking:not(.leaving) body { background: #ffdb61; } }
