@@ -207,13 +207,6 @@ a[href], button, [role="button"] { cursor: var(--hand); }
 .hero__media.is-empty { background: radial-gradient(60% 70% at 62% 40%, #2a1d0c 0%, transparent 70%), linear-gradient(160deg, #3a2a0e, #120e0a 60%); border: 0; }
 .hero__media.is-empty .media__tag { top: 42%; bottom: auto; left: auto; right: max(calc(var(--gutter) + 8px), env(safe-area-inset-right, 0px)); text-align: right; }
 .hero__shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14, 12, 10, .25) 0%, rgba(14, 12, 10, .1) 40%, rgba(14, 12, 10, .92) 100%); }
-.thirds { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.thirds i { position: absolute; background: rgba(239, 230, 212, .1); transition: transform 1.6s var(--ease); }
-.thirds i:nth-child(1), .thirds i:nth-child(2) { top: 0; bottom: 0; width: 1px; transform: scaleY(0); transform-origin: top; }
-.thirds i:nth-child(1) { left: 33.333%; } .thirds i:nth-child(2) { left: 66.666%; transition-delay: .1s; }
-.thirds i:nth-child(3), .thirds i:nth-child(4) { left: 0; right: 0; height: 1px; transform: scaleX(0); transform-origin: left; }
-.thirds i:nth-child(3) { top: 33.333%; transition-delay: .2s; } .thirds i:nth-child(4) { top: 66.666%; transition-delay: .3s; }
-.is-ready .thirds i { transform: none; }
 .hero__content { position: relative; z-index: 2; }
 .eyebrow { color: var(--paper); margin: 0 0 8px; text-shadow: 0 1px 10px rgba(14, 12, 10, .6); }
 .hero__title {
