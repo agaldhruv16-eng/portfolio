@@ -1453,3 +1453,6 @@ html[data-look="hire"] .vgroup--fold .vgrid { padding-top: 18px; }
 .vgroup--fold.is-unfolded .vgroup__fold > div { opacity: 1; visibility: visible; transition: opacity .5s .1s, visibility 0s; }
 .vgroup--fold.is-unfolded:not(.is-folding) .vgroup__fold > div { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .vgroup__v, .vgroup--fold .vgroup__fold, .vgroup--fold .vgroup__fold > div { transition: none !important; } }
+
+/* phone WhatsApp bar: follows light mode too (it used to stay dark) */
+html[data-mode="light"] .wa-bar { background: #faf6ed; color: var(--paper); border-color: var(--line); box-shadow: 0 6px 20px rgb(29 24 19 / .14); }
