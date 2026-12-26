@@ -1516,3 +1516,10 @@ body[data-view="contact"] { --bar: 244, 194, 71; }
 html[data-mode="light"]:not([data-look="hire"]) body[data-view="contact"] { --bar: 154, 67, 16; }
 html body[data-view="contact"] .hud--top::before, html[data-mode="light"] body[data-view="contact"] .hud--top::before { opacity: 1; background: linear-gradient(180deg, rgb(var(--bar)) 0%, rgb(var(--bar)) 58%, rgba(var(--bar), 0) 100%); }
 html body[data-view="contact"]:has(.menu-btn[aria-expanded="true"]) .hud--top::before { opacity: 0; }
+
+/* small note in the lower right corner of the home page photo */
+.hero__row { position: relative; }
+.disc { position: absolute; z-index: 3; right: 0; bottom: 5px; margin: 0; font-family: var(--f-body); font-weight: 500; font-size: 12.5px; line-height: 1.4; letter-spacing: 0; text-align: right; text-transform: none; color: #efe6d4; opacity: .85; pointer-events: none; }
+.disc br { display: none; }
+.lb__frame .disc { right: 14px; bottom: 11px; color: #14110d; }
+@media (max-width: 720px) { .disc { bottom: 3px; font-size: 12px; } .disc br { display: inline; } .lb__frame .disc { right: 11px; bottom: 9px; } }
