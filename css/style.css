@@ -1449,3 +1449,9 @@ html[data-look="hire"] .vgroup--fold .vgrid { padding-top: 18px; }
 
 /* phone WhatsApp bar: follows light mode too (it used to stay dark) */
 html[data-mode="light"] .wa-bar { background: #faf6ed; color: var(--paper); border-color: var(--line); box-shadow: 0 6px 20px rgb(29 24 19 / .14); }
+
+/* phones: the dark is solid (61%) before the hero photo ends (63%), so its bottom edge never shows */
+@media (max-width: 720px) {
+  .hero__shade { background: linear-gradient(180deg, rgba(14, 12, 10, .3) 0%, transparent 25%, rgba(14, 12, 10, 0) 38%, rgba(14, 12, 10, .45) 50%, rgba(14, 12, 10, .85) 57%, #0e0c0a 61%); }
+  html[data-mode="light"] .hero__shade { background: linear-gradient(180deg, rgba(120, 48, 4, .5) 0%, transparent 25%, rgba(51, 21, 5, 0) 38%, rgba(51, 21, 5, .45) 50%, rgba(51, 21, 5, .85) 57%, #331505 61%); }
+}
