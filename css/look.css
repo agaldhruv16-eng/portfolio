@@ -51,8 +51,8 @@ html.asking .ask.is-off { opacity: 0; pointer-events: none; }
 }
 html.asking .cursor { display: none; } /* the yellow mouse dot washes out dark letters on yellow */
 @media (prefers-reduced-motion: reduce) { .ask, .ask__b { transition: none; } }
-/* upright tablets: nothing of the page below shows under the question */
-html.asking:not(.leaving) #view-home > :not(.hero) { visibility: hidden; }
+/* upright tablets: nothing of the page below shows under the question (only there: Google reads the phone page, and must see all of it) */
+@media (min-width: 721px) { html.asking:not(.leaving) #view-home > :not(.hero) { visibility: hidden; } }
 /* big screens: the photo runs on to the bottom of the window at the same size, so nothing moves when a version is picked */
 @media (min-width: 721px) {
   html.asking:not(.leaving) .hero { overflow: clip visible; }

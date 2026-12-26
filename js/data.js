@@ -21,7 +21,41 @@ window.PORTFOLIO = {
 
   /* Project pages. home: true also shows the project as a card on the home page.
      Empty lines (idea, gear, numbers…) are simply left out of the page. */
+  /* Every page of the live site: its address, the title Google and the browser tab show, and the description under it in Google.
+     A new project page also needs a line here ('project-' + its id). Then run "website tools/build.js". */
+  pages: {
+    home: { path: '', title: 'Dhruv Agal | Videographer, Ads, Creative & End to End Production', description: 'Dhruv Agal is a cinematographer and videographer in Mumbai. Ad films, music videos, corporate films and reels across India, from the first idea to the final cut.' },
+    videoshoots: { path: 'videoshoots/', title: 'Videoshoots: Ad Films, Music Videos & Reels | Dhruv Agal', description: 'Ad films, music videos, corporate films, short films and reels by Dhruv Agal, a cinematographer in Mumbai. Lotto, Nu Republic, Deccan AI and more.' },
+    photoshoots: { path: 'photoshoots/', title: 'Photoshoots: Portraits & Proposals | Dhruv Agal', description: 'Artist portraits and proposal photoshoots by Dhruv Agal, a photographer and cinematographer in Mumbai.' },
+    about: { path: 'about-me/', title: 'About Dhruv Agal | Cinematographer & Videographer in Mumbai', description: 'Dhruv Agal is a cinematographer and creative producer in Mumbai who takes films from the first idea to the final cut in Premiere Pro.' },
+    contact: { path: 'contact/', title: 'Contact Dhruv Agal | Videographer in Mumbai', description: 'Planning an ad film, music video, corporate film or photoshoot in Mumbai or anywhere in India? Reach Dhruv Agal on WhatsApp, phone or email.' },
+    'service-ad-films': { path: 'ad-films/', title: 'Ad Film Maker in Mumbai | Dhruv Agal', description: 'Ad films and brand videos by Dhruv Agal in Mumbai, for brands and agencies across India. See work for Lotto, Nu Republic, Sweet Karam Coffee and The Func Lab.' },
+    'service-music-videos': { path: 'music-videos/', title: 'Music Video Maker in Mumbai | Dhruv Agal', description: 'Music videos by Dhruv Agal in Mumbai: idea, camera and edit. See Bure Din, a concept video with 550K+ views, and get in touch for your next song.' },
+    'service-corporate-films': { path: 'corporate-films/', title: 'Corporate & Culture Films in Mumbai | Dhruv Agal', description: 'Corporate and company culture films by Dhruv Agal in Mumbai. See Life at Deccan AI, directed and shot with Effectus Media.' },
+    'project-bure': { path: 'work/bure-din/', title: 'Bure Din, Music Video | Dhruv Agal', description: 'Bure Din, a concept music video for the song by Seedhe Maut. Idea, camera and edit by Dhruv Agal. Shot on Sony a6700, 550K+ views.' },
+    'project-lotto': { path: 'work/lotto-shoes/', title: 'Lotto Shoes, Ad Film | Dhruv Agal', description: 'An ad film for Lotto shoes, shot on GoPro. Idea and edit by Dhruv Agal, Mumbai.' },
+    'project-funclab': { path: 'work/the-func-lab/', title: 'The Func Lab, Brand Videos | Dhruv Agal', description: 'Brand videos for The Func Lab, directed, shot and edited by Dhruv Agal, from the brief to the finished video.' },
+    'project-nurepublic': { path: 'work/nu-republic/', title: 'Nu Republic Headphones, Ad Film | Dhruv Agal', description: 'An ad film for Nu Republic headphones that recreates the famous Thalapathy entry scene. Idea and edit by Dhruv Agal. Shot on Sony a6700.' },
+    'project-deccan': { path: 'work/life-at-deccan-ai/', title: 'Life at Deccan AI, Culture Film | Dhruv Agal', description: 'An informal film about the culture at Deccan AI, directed and shot by Dhruv Agal in collaboration with Effectus Media.' }
+  },
+
+  /* Pages for the work clients search for. work: ids of projects or videos. quote: the name of a testimonial above. ask: the WhatsApp message. */
+  services: [
+    { id: 'ad-films', title: 'ad films', text: 'I’m Dhruv, a cinematographer and videographer in Mumbai. I make ad films and brand videos for brands and agencies, and I travel anywhere in India for a shoot.', work: ['lotto', 'nurepublic', 'funclab', 'sweetkaram', 'nurepublic2'],
+      facts: [['What I can take on', 'The idea and concept, the shoot, or the full project from brief to final video'], ['Brands so far', 'Lotto, Nu Republic, Sweet Karam Coffee and The Func Lab'], ['Where', 'Mumbai, and anywhere in India']], quote: 'Pal', ask: 'Hi Dhruv, I saw your website and I need an ad film.' },
+    { id: 'music-videos', title: 'music videos', text: 'I’m Dhruv, a cinematographer in Mumbai. I make music videos from the idea to the final edit. Bure Din, my concept video for the song by Seedhe Maut, has crossed 550K views.', work: ['bure'],
+      facts: [['What I can take on', 'The idea and concept, the shoot, or the full video from the idea to the final edit'], ['Shot on', 'Sony a6700 for Bure Din'], ['Where', 'Mumbai, and anywhere in India']], quote: '', ask: 'Hi Dhruv, I saw your website and I need a music video.' },
+    { id: 'corporate-films', title: 'corporate films', text: 'I’m Dhruv, a cinematographer and videographer in Mumbai. I make corporate and culture films that show what a company is really like to work at.', work: ['deccan'],
+      facts: [['What I can take on', 'The idea and concept, the shoot, or the full project from brief to final video'], ['Made for', 'Deccan AI, in collaboration with Effectus Media'], ['Where', 'Mumbai, and anywhere in India']], quote: 'Kashish Khandelwal', ask: 'Hi Dhruv, I saw your website and I need a corporate film.' }
+  ],
+
   stories: [
+    {
+      id: 'deccan', title: 'Life at Deccan AI', type: 'culture film',
+      role: 'Director and DOP', gear: '', madeFor: 'Deccan AI', idea: 'An informal video about the culture at Deccan AI.', note: 'In collaboration with Effectus Media.',
+      film: 'assets/film-deccan.mp4', loop: 'assets/deccan.mp4', poster: 'assets/deccan-1.jpg',
+      stills: ['assets/deccan-2.jpg', 'assets/deccan-3.jpg', 'assets/deccan-4.jpg', 'assets/deccan-5.jpg'], link: ''
+    },
     {
       id: 'bure', home: true, title: 'Bure Din', type: 'music video', tag: 'music video', line: 'idea, camera, edit', result: '550K+ views · 50K+ likes',
       numbers: [['550K+', 'views'], ['50K+', 'likes']],

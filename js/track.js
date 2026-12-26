@@ -37,6 +37,7 @@
     el.closest('.wa-bar') ? 'phone bar' :
     el.closest('.hero, .lb') ? 'hero' :
     el.closest('.story') ? 'project page' :
+    el.closest('.svc') ? 'service page' :
     el.closest('.project') ? 'project' :
     el.closest('.contact-page') ? 'contact page' : 'page end';
   const title = el => { const st = el.closest('.story'); if (st) return st.dataset.scene; const p = el.closest('.project'), t = p && (p.querySelector('.roll__a') || p.querySelector('.roll')); return t ? t.textContent.trim() : ''; };

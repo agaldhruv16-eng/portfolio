@@ -1,8 +1,14 @@
 /* Dhruv Agal — portfolio interactions. Vanilla JS, no dependencies.
    Pages are views inside index.html, switched by the URL hash:
-   #home, #videoshoots (#content-creation, #ads), #photoshoots (#couples, #artists, #proposals, #products). */
+   #home, #videoshoots (#content-creation, #ads), #photoshoots (#couples, #artists, #proposals, #products).
+   On the live site every page is a real address instead (/videoshoots/, /work/bure-din/): "website tools/build.js" makes
+   those pages and marks them with <html data-page="...">. The names, titles and addresses are in "pages" in data.js. */
 (() => {
   'use strict';
+  const REAL = !!document.documentElement.dataset.page; // real addresses, not #
+  if (REAL) Object.entries(window.VIEWS || {}).forEach(([name, html]) => { // a real page carries only its own words; the other pages come from js/views.js
+    if (!document.querySelector(`.view[data-view="${name}"]`)) document.getElementById(['home', 'videoshoots'].includes(name) ? 'stories' : 'lets-work').insertAdjacentHTML('beforebegin', html);
+  });
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -25,11 +31,14 @@
 
   // home cards: projects first, then single videos marked home (those open on the videoshoots page)
   const TAB_HASH = { content: 'content-creation', music: 'music-videos', ads: 'ads', brands: 'brands', corporate: 'corporate', personal: 'creators', films: 'short-films', couples: 'couples', artists: 'artists', proposals: 'proposals', products: 'products' };
+  const PAGES = DATA.pages || {}, SERVICES = DATA.services || [], TABS = Object.values(TAB_HASH);
+  const pathOf = key => TABS.includes(key) ? (['couples', 'artists', 'proposals', 'products'].includes(key) ? PAGES.photoshoots : PAGES.videoshoots).path + '#' + key : PAGES[key] ? PAGES[key].path : null;
+  const linkTo = key => { const p = REAL ? pathOf(key) : null; return p === null ? '#' + key : new URL(p || './', document.baseURI).pathname + (p.includes('#') ? p.slice(p.indexOf('#')) : ''); };
   const HOME = [...STORIES.filter(s => s.home).map(s => ({ ...s, href: `project-${s.id}` })), ...(DATA.videos || []).filter(v => v.home && v.home.card).sort((a, b) => a.home.place - b.home.place).map(v => ({ ...v, ...v.home, href: TAB_HASH[v.category], open: v.id }))];
   const SHARP = matchMedia('(min-width: 1181px)').matches && !(navigator.connection && navigator.connection.saveData) ? (devicePixelRatio >= 1.75 ? '-hd' : '-md') : ''; // laptops get sharper clips, the largest only on very sharp screens
   $('#homeCards').innerHTML = HOME.map((s, i) => `
-    <a class="card reveal-up${i ? '' : ' is-wide'}" href="#${esc(s.href)}"${s.open && s.href[0] !== 'p' ? ` data-open="${esc(s.open)}"` : ''}>
-      <span class="loop" data-loop="${esc(s.card)}${SHARP}.mp4"><img src="${esc(s.card)}${SHARP}.jpg" alt="" loading="lazy" decoding="async"></span>
+    <a class="card reveal-up${i ? '' : ' is-wide'}" href="${esc(linkTo(s.href))}"${s.open && s.href[0] !== 'p' ? ` data-open="${esc(s.open)}"` : ''}>
+      <span class="loop" data-loop="${esc(s.card)}${SHARP}.mp4"><img src="${esc(s.card)}${SHARP}.jpg" alt="${esc(s.title)}, ${esc(s.type)}" loading="lazy" decoding="async"></span>
       <span class="card__meta">
         <span class="card__title">${esc(s.title.toLowerCase())}</span>
         <span class="card__type">${esc(s.type)}${s.line ? ` · ${esc(s.line)}` : ''}</span>
@@ -39,8 +48,8 @@
 
   // the hire me version shows the same projects as wide films (wide: a lighter copy, made for the card's size)
   $('#hireCards').innerHTML = HOME.map(s => `
-    <a class="hcard${s.tall ? ' hcard--tall' : ''}" href="#${esc(s.href)}"${s.open && s.href[0] !== 'p' ? ` data-open="${esc(s.open)}"` : ''}>
-      <span class="loop" data-loop="${esc(s.tall ? s.card + SHARP + '.mp4' : s.wide || s.loop || s.video)}"><img src="${esc(s.tall ? s.card + SHARP + '.jpg' : s.poster)}" alt="" loading="lazy" decoding="async"></span>
+    <a class="hcard${s.tall ? ' hcard--tall' : ''}" href="${esc(linkTo(s.href))}"${s.open && s.href[0] !== 'p' ? ` data-open="${esc(s.open)}"` : ''}>
+      <span class="loop" data-loop="${esc(s.tall ? s.card + SHARP + '.mp4' : s.wide || s.loop || s.video)}"><img src="${esc(s.tall ? s.card + SHARP + '.jpg' : s.poster)}" alt="${esc(s.title)}, ${esc(s.type)}" loading="lazy" decoding="async"></span>
       <span class="hcard__title">${esc(s.title.toLowerCase())}</span>
       <span class="hcard__type">${esc(s.type)}${s.line ? ` · ${esc(s.line)}` : ''}</span>
     </a>`).join('');
@@ -54,7 +63,7 @@
     <div class="view" data-view="project-${esc(s.id)}" hidden>
       <section class="story${s.tall ? ' story--tall' : ''}" data-scene="${esc(s.title.toLowerCase())}">
         <div class="wrap">
-          <p class="label mono"><span><a href="#home" class="crumb">home</a> / <a href="#videoshoots" class="crumb">videoshoots</a></span></p>
+          <p class="label mono"><span><a href="${linkTo('home')}" class="crumb">home</a> / <a href="${linkTo('videoshoots')}" class="crumb">videoshoots</a></span></p>
           <div class="story__grid">
             <div class="story__media">
               ${loopBox(s, '', s.film ? `<button type="button" class="cta cta--gold loop__play" data-play>${PLAY}watch with sound</button>` : '')}
@@ -78,7 +87,30 @@
           </div>
         </div>
       </section>
+    </div>`; }).join('') + SERVICES.map(s => {
+    const work = s.work.map(id => { const st = STORIES.find(x => x.id === id); return st ? { ...st, to: `project-${id}` } : { ...DATA.videos.find(x => x.id === id), to: null }; });
+    const q = (DATA.testimonials || []).find(x => x.name === s.quote);
+    return `
+    <div class="view" data-view="service-${esc(s.id)}" hidden>
+      <section class="page-head" data-scene="${esc(s.title)}">
+        <div class="wrap">
+          <p class="label mono"><span><a href="${linkTo('home')}" class="crumb">home</a> / <a href="${linkTo('videoshoots')}" class="crumb">videoshoots</a></span></p>
+          <h1 class="page-title"><span class="split" data-split>${esc(s.title)}</span></h1>
+          <p class="svc__text">${esc(s.text)}</p>
+        </div>
+      </section>
+      <section class="svc" data-scene="${esc(s.title)}">
+        <div class="wrap">
+          <ul class="svc__work">${work.map(w => `<li class="reveal-up"><a class="svc__card" href="${esc(w.to ? linkTo(w.to) : w.link)}"${w.to ? '' : ' target="_blank" rel="noopener"'}><span class="vcard__pic"><img src="${esc(w.poster)}" alt="${esc(w.title)}, ${esc(w.type)}" loading="lazy" decoding="async"></span><span class="svc__name">${esc(w.title)}</span><span class="svc__meta">${esc(w.type)}${w.role ? ` · ${esc(w.role.toLowerCase())}` : ''}</span></a></li>`).join('')}</ul>
+          <div class="svc__more">
+            <dl class="facts">${s.facts.map(f => `<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+            ${q ? `<figure class="svc__quote"><blockquote>“${esc(q.quote)}”</blockquote><figcaption><b>${esc(q.name)}</b>${esc(q.role)}</figcaption></figure>` : ''}
+          </div>
+          <a class="cta cta--gold magnetic" href="https://wa.me/919819731564?text=${encodeURIComponent(s.ask)}" target="_blank" rel="noopener">WhatsApp me</a>
+        </div>
+      </section>
     </div>`; }).join('');
+  if (REAL) $$('a[href^="#"]').forEach(a => { const p = pathOf(a.getAttribute('href').slice(1)); if (p !== null) a.setAttribute('href', linkTo(a.getAttribute('href').slice(1))); });
 
   const reel = DATA.reel || {};
   if (reel.film && reel.loop && reel.poster) { $('#reelText').textContent = reel.text || ''; $('#reelBox').outerHTML = loopBox(reel, '').replace('<div ', '<div id="reelBox" '); }
@@ -126,7 +158,7 @@
     return `
     <li class="project vcard${v.tall ? ' vcard--tall' : ''}" data-cat="${esc(v.category)}" data-card="${CARDS.push(v) - 1}">
       <button type="button" class="vcard__btn" aria-expanded="false">
-        <span class="vcard__pic"><img src="${esc(v.poster)}" alt="" loading="lazy" decoding="async"></span>
+        <span class="vcard__pic"><img src="${esc(v.poster)}" alt="${esc(v.title)}, ${esc(v.type)}" loading="lazy" decoding="async"></span>
         <span class="vcard__text"><span class="vcard__title"><span class="roll">${esc(v.title)}</span></span>
         <span class="vcard__meta">${n ? `<b>${esc(n[0][0])}</b> ${esc(n[0][1])}` : esc(v.type)}</span></span>
       </button>
@@ -163,7 +195,7 @@
         ${v.collab ? `<p class="project__collab">In collaboration with <a href="${esc(v.collab.link)}" target="_blank" rel="noopener">${esc(v.collab.name)}</a></p>` : ''}
         ${n ? `<div class="vpanel__numbers">${n.map(x => `<span><b>${esc(x[0]) || '–'}</b>${esc(x[1])}</span>`).join('')}</div>` : ''}
         ${v.link ? `<a class="cta cta--gold vpanel__watch" ${out}>watch on ${site}</a>` : ''}
-        ${storyFor(story) ? `<a class="vpanel__see" href="#project-${esc(story)}">see the full project</a>` : ''}
+        ${storyFor(story) ? `<a class="vpanel__see" href="${esc(linkTo(`project-${story}`))}">see the full project</a>` : ''}
         <button type="button" class="vpanel__close">close</button>
       </div>`;
   };
@@ -182,7 +214,7 @@
     return `
     <li class="project vcard" data-cat="${esc(s.category)}" data-card="${CARDS.push({ ...s, first }) - 1}">
       <button type="button" class="vcard__btn" aria-expanded="false">
-        <span class="vcard__pic"${s.focus ? ` data-focus="${esc(s.focus)}"` : ''}><img src="${esc(s.cover || s.photos[0])}" alt="" loading="lazy" decoding="async"></span>
+        <span class="vcard__pic"${s.focus ? ` data-focus="${esc(s.focus)}"` : ''}><img src="${esc(s.cover || s.photos[0])}" alt="${esc(s.title)}, ${esc(s.type)}" loading="lazy" decoding="async"></span>
         <span class="vcard__text"><span class="vcard__title"><span class="roll">${esc(s.title)}</span></span>
         <span class="vcard__meta">${esc(s.type)} · ${s.photos.length} photos</span></span>
       </button>
@@ -190,7 +222,7 @@
   }).join('');
   $$('.vcard__pic[data-focus] img').forEach(i => (i.style.objectPosition = i.parentNode.dataset.focus)); // which part of an upright photo the wide card shows
   const shootPanel = s => {
-    const shot = i => `<button type="button" class="shoot__pic" data-frame="${s.first + i}" aria-label="Open ${esc(s.title)} photo ${i + 1} full screen"><img src="${esc(s.photos[i])}" alt="" decoding="async"></button>`;
+    const shot = i => `<button type="button" class="shoot__pic" data-frame="${s.first + i}" aria-label="Open ${esc(s.title)} photo ${i + 1} full screen"><img src="${esc(s.photos[i])}" alt="${esc(s.title)}, photo ${i + 1}" decoding="async"></button>`;
     return `
       <div class="shoot__pics">${shot(0)}<div class="shoot__rest">${s.photos.slice(1).map((_, i) => shot(i + 1)).join('')}</div></div>
       <div class="vpanel__info">
@@ -298,7 +330,7 @@
     takeTurn(() => { if (!e.target.classList.contains('is-film')) makeLoop(e.target); });
   }), { root: document, rootMargin: '700px 0px' });
   $$('.loop[data-loop]').forEach(b => loopIO.observe(b));
-  const getReady = () => $$('.loop[data-loop]').forEach(b => readyIO.observe(b)); // only once the first screen has loaded
+  const allLoops = $$('.loop[data-loop]'), getReady = () => allLoops.forEach(b => readyIO.observe(b)); // only once the first screen has loaded
   if (document.readyState === 'complete') getReady(); else addEventListener('load', getReady, { once: true });
   function endFilm(box) {
     if (!box.classList.contains('is-film')) return;
@@ -533,7 +565,7 @@
     video: { list: $('#filmList'), tabs: $('[data-tabs="video"]'), filter: null },
     photo: { list: $('#shootList'), tabs: $('[data-tabs="photo"]'), filter: null }
   };
-  Object.values(groups).forEach(g => $$('.tab', g.tabs).forEach(t => t.addEventListener('click', () => { location.hash = TAB_HASH[t.dataset.filter]; })));
+  Object.values(groups).forEach(g => $$('.tab', g.tabs).forEach(t => t.addEventListener('click', () => { goTo(TAB_HASH[t.dataset.filter]); })));
   function moveInk(g, instant) {
     const t = $(`.tab[data-filter="${g.filter}"]`, g.tabs);
     const ink = $('.tabs__ink', g.tabs);
@@ -598,11 +630,28 @@
   };
   let currentView = null, navigating = false;
 
+  // which page an address stands for: "#ads", "/videoshoots/#ads" or "/work/bure-din/"
+  const ROOT = new URL(document.baseURI).pathname;
+  const known = h => !!(HASH[h] || views[h] || h === 'top');
+  const keyOf = (path, hash) => {
+    const h = decodeURIComponent(hash.slice(1));
+    if (!REAL || known(h)) return h;
+    const p = path.replace(/index\.html$/, '').slice(ROOT.length).replace(/\/?$/, '/').replace(/^\/$/, '');
+    return Object.keys(PAGES).find(k => PAGES[k].path === p);
+  };
+  let lastHref = location.href;
+  function goTo(key) {
+    if (!REAL) { location.hash = key; return; }
+    const url = new URL(linkTo(key), location.href).href;
+    if (url === location.href) return;
+    history.pushState(null, '', url); dispatchEvent(new Event('hashchange'));
+  }
+  if (REAL) addEventListener('popstate', () => dispatchEvent(new Event('hashchange')));
   function parseHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = keyOf(location.pathname, location.hash) || 'home';
     if (HASH[h]) { const [view, group, f0] = HASH[h]; const f = group === 'photo' && f0 && !counts[f0] ? null : f0; return { view, group, filter: f || groups[group].filter || firstPhotoCat }; }
     if (h === 'home') return { view: 'home' };
-    if (h.startsWith('project-') && views[h]) return { view: h };
+    if (views[h] && !['home', 'contact', 'about'].includes(h)) return { view: h };
     if (h === 'contact') return { view: 'contact' };
     if (h === 'about') return { view: 'about' };
     if (h === 'top') return { view: currentView || 'home', anchor: h };
@@ -637,11 +686,18 @@
     } catch (e) {}
   }
 
+  // on a real address only the open page is in the document, so Google reads each address as its own page; the others wait beside it
+  const spots = {};
+  if (REAL) Object.entries(views).forEach(([k, el]) => el.before(spots[k] = document.createComment(k)));
   function showView(name) {
-    Object.entries(views).forEach(([k, el]) => (el.hidden = k !== name));
+    Object.entries(views).forEach(([k, el]) => {
+      el.hidden = k !== name;
+      if (REAL && (k === name) !== el.isConnected) { if (k === name) spots[k].after(el); else el.remove(); }
+    });
+    if (REAL && PAGES[name]) document.title = PAGES[name].title;
     currentView = name;
     document.body.dataset.view = name;
-    $$('a[data-route]').forEach(a => a.classList.toggle('is-active', a.dataset.route === (name.startsWith('project-') ? 'videoshoots' : name)));
+    $$('a[data-route]').forEach(a => a.classList.toggle('is-active', a.dataset.route === (/^(project|service)-/.test(name) ? 'videoshoots' : name)));
     syncWaBar();
     cursor.classList.remove('is-link');
     $$('.loop.is-film').forEach(endFilm);
@@ -687,6 +743,7 @@
   let wanted = null;
   [cards, $('#hireCards')].forEach(box => box.addEventListener('click', e => { const c = e.target.closest('[data-open]'); if (c && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey) wanted = c.dataset.open; }));
   addEventListener('hashchange', () => {
+    if (REAL) { if (location.href === lastHref) return; lastHref = location.href; } // Back and Forward report a change twice
     leaveEntry(); restoreY = enterEntry();
     lbClose(true); getSelection().removeAllRanges();
     const id = wanted; wanted = null;
@@ -696,7 +753,15 @@
     });
   });
   // a link to the page you are already on scrolls back to its top
-  document.addEventListener('click', e => {
+  if (REAL) document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || a.id === 'toTop' || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.origin !== location.origin) return;
+    const key = keyOf(a.pathname, a.hash);
+    if (key === undefined) return;
+    e.preventDefault();
+    if (a.href === location.href) { if (!navigating) scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' }); } else goTo(key);
+  });
+  else document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || e.defaultPrevented || navigating) return;
     const h = a.getAttribute('href');
@@ -772,6 +837,8 @@
 
   /* ---------- 9. First page ---------- */
   function openFirst() {
+    const old = REAL && location.hash && decodeURIComponent(location.hash.slice(1)); // an old #link opens the new address
+    if (old && known(old) && old !== 'top') { history.replaceState(history.state, '', linkTo({ 'all-videos': 'ads', 'personal-pages': 'creators' }[old] || old)); lastHref = location.href; }
     restoreY = enterEntry();
     route(true);
     const seen = document.documentElement.classList.contains('seen');
