@@ -1485,3 +1485,34 @@ html[data-mode="light"] .wa-bar { background: #faf6ed; color: var(--paper); bord
 .svc__work:has(> :only-child) { grid-template-columns: minmax(0, 560px); }
 @media (min-width: 1181px) { .svc__work:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 html[data-look="hire"] [data-view^="service-"] .page-head { padding-bottom: clamp(28px, 3vw, 44px); }
+
+/* ============ QUESTIONS ("good to know") ============ */
+.faq { --faq-line: color-mix(in srgb, var(--paper) 16%, transparent); --faq-soft: var(--muted); --faq-v: var(--mustard); }
+.view--contact .faq { --faq-line: var(--say-line); --faq-soft: currentColor; --faq-v: currentColor; }
+.view--contact .faq .label { color: var(--foot-k); }
+.faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(32px, 6vw, 96px); align-items: start; }
+.view--contact .faq__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px clamp(32px, 4.2vw, 60px); }
+.faq .label { margin: 0 0 8px; font-size: 13px; line-height: 1.6; }
+.faq .label::before { content: none; }
+.faq__title { margin: 0; font-family: var(--f-display); font-weight: 600; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.25; letter-spacing: -.045em; }
+.faq__i { border-top: 1px solid var(--faq-line); }
+.faq__i:last-child { border-bottom: 1px solid var(--faq-line); }
+.faq__h { margin: 0; font: inherit; }
+.faq__q { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: 20px 0; border: 0; background: none; color: inherit; font-family: var(--f-display); font-weight: 500; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.35; letter-spacing: -.03em; text-align: left; text-transform: none; cursor: var(--hand); -webkit-tap-highlight-color: transparent; }
+.faq__q span { transform-origin: 0 50%; transition: scale .6s var(--ease-out); }
+@media (hover: hover) { .faq__q:hover span { scale: 1.035; } }
+.faq__q:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 3px; }
+.faq__v { flex: none; width: 14px; height: 14px; fill: none; stroke: var(--faq-v); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: rotate .5s cubic-bezier(.4, 0, .15, 1); }
+.is-open > .faq__h .faq__v { rotate: 180deg; }
+.faq__a p { margin: 0; padding: 0 0 22px; max-width: 54ch; color: var(--faq-soft); font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+.js .faq__a { display: grid; grid-template-rows: minmax(0, 0fr); transition: grid-template-rows .5s cubic-bezier(.4, 0, .15, 1); }
+.js .faq__a > div { min-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .5s; }
+.js .is-open > .faq__a { grid-template-rows: minmax(0, 1fr); }
+.js .is-open > .faq__a > div { opacity: 1; visibility: visible; transition: opacity .45s .08s, visibility 0s; }
+@media (max-width: 860px) { .faq__grid, .view--contact .faq__grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .faq__q span, .faq__v, .js .faq__a, .js .faq__a > div { transition: none !important; } }
+/* the contact page is longer than the screen now: a fade in the page's own colour keeps the menu readable while it scrolls */
+body[data-view="contact"] { --bar: 244, 194, 71; }
+html[data-mode="light"]:not([data-look="hire"]) body[data-view="contact"] { --bar: 154, 67, 16; }
+html body[data-view="contact"] .hud--top::before, html[data-mode="light"] body[data-view="contact"] .hud--top::before { opacity: 1; background: linear-gradient(180deg, rgb(var(--bar)) 0%, rgb(var(--bar)) 58%, rgba(var(--bar), 0) 100%); }
+html body[data-view="contact"]:has(.menu-btn[aria-expanded="true"]) .hud--top::before { opacity: 0; }

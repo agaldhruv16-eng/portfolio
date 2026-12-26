@@ -146,12 +146,12 @@ window.PORTFOLIO = {
      stats: put the number in the first quotes, like ['71K', 'views']; an empty one shows a dash. */
   people: [
     {
-      id: 'radhikaseth', category: 'personal', open: true, type: 'creator', title: 'Radhika Seth', client: '@RadhikaSethh', stat: '<b>149K+</b> views',
+      id: 'radhikaseth', category: 'personal', open: true, type: 'creator', title: 'Radhika Seth', client: '@RadhikaSethh', stat: '<b>151K+</b> views',
       role: 'Director and DOP', channel: 'https://www.youtube.com/@RadhikaSethh/videos', button: 'open her channel',
       videos: [
-        { title: 'Cooking with friends EP01: Vedant Lamba', link: 'https://youtu.be/1czCJ4qXkY4', poster: 'assets/radhika-cooking.jpg', stats: [['71K', 'views'], ['606', 'likes'], ['37', 'comments']] },
-        { title: 'Rad and Barfee’s Christmas Wonderland, home tour', link: 'https://youtu.be/oEWew6QluTU', poster: 'assets/radhika-christmas.jpg', stats: [['44K', 'views'], ['388', 'likes'], ['18', 'comments']] },
-        { title: 'Reddit has some thoughts about me…', link: 'https://youtu.be/rsQYN3eJVeY', poster: 'assets/radhika-reddit.jpg', stats: [['32K', 'views'], ['430', 'likes'], ['37', 'comments']] }
+        { title: 'Cooking with friends EP01: Vedant Lamba', link: 'https://youtu.be/1czCJ4qXkY4', poster: 'assets/radhika-cooking.jpg', stats: [['72K', 'views'], ['610', 'likes'], ['37', 'comments']] },
+        { title: 'Rad and Barfee’s Christmas Wonderland, home tour', link: 'https://youtu.be/oEWew6QluTU', poster: 'assets/radhika-christmas.jpg', stats: [['45K', 'views'], ['398', 'likes'], ['19', 'comments']] },
+        { title: 'Reddit has some thoughts about me…', link: 'https://youtu.be/rsQYN3eJVeY', poster: 'assets/radhika-reddit.jpg', stats: [['33K', 'views'], ['433', 'likes'], ['37', 'comments']] }
       ]
     },
     {
@@ -204,6 +204,13 @@ window.PORTFOLIO = {
       { loop: 'assets/me-look.mp4', poster: 'assets/me-look.jpg', caption: 'caught pretending to work' }
     ]
   },
+  /* QUESTIONS, shown on the home, contact, ad films, music videos and corporate films pages. [question, answer] */
+  faq: [
+    ['how much does a project cost?', 'It depends on the shoot days, the crew and the edit. Send me your idea on WhatsApp and I’ll send you a quote.'],
+    ['how long does it take?', 'It depends on the project, so we agree on the dates before the shoot. If you need it sooner, I can rush it for a small extra cost.'],
+    ['what do you take care of?', 'The full project, if you need it: idea and script, crew, gear and location, direction and shoot, then edit, colour and sound.'],
+    ['do you shoot outside Mumbai?', 'Yes, all over India. Travel and stay are added to the quote.']
+  ],
   photos: [
     {
       id: 'parth', category: 'artists', focus: '50% 29%', // focus: which part of the first photo the small card shows

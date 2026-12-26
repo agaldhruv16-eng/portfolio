@@ -57,6 +57,7 @@
   /* a text link with a drawn arrow: up = opens another site. The moves are in the CSS (.go__t, .go__a) */
   const go = (text, up) => `<span class="go__t">${text}</span><svg class="go__a${up ? ' go__a--up' : ''}" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g><path class="shaft" d="M1 7h15.75"/><path class="tip" d="M11.25 1.5l5.5 5.5-5.5 5.5"/></g></svg>`;
 
+  const faqHtml = at => (DATA.faq || []).map(([q, a], n) => `<div class="faq__i${n ? '' : ' is-open'}"><h3 class="faq__h"><button type="button" class="faq__q" aria-expanded="${!n}" aria-controls="faq-${at}-${n}"><span>${esc(q)}</span><svg class="faq__v" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></h3><div class="faq__a" id="faq-${at}-${n}"><div><p>${esc(a)}</p></div></div></div>`).join('');
   $('#stories').innerHTML = STORIES.map(s => {
     const facts = [['My role', s.role], ['Made for', s.madeFor], ['Shot on', s.gear], ['The idea', s.idea], ['Good to know', s.note]].filter(f => f[1]);
     return `
@@ -109,7 +110,14 @@
           <a class="cta cta--gold magnetic" href="https://wa.me/919819731564?text=${encodeURIComponent(s.ask)}" target="_blank" rel="noopener">WhatsApp me</a>
         </div>
       </section>
+      <section class="section faq" data-scene="good to know">
+        <div class="wrap"><div class="faq__grid"><div><p class="label mono">before you ask</p><h2 class="faq__title">good to know</h2></div><div class="faq__list">${faqHtml(s.id)}</div></div></div>
+      </section>
     </div>`; }).join('');
+  $('#faqHome').innerHTML = faqHtml('home'); $('#faqContact').innerHTML = faqHtml('contact');
+  $$('.faq__q').forEach(b => b.addEventListener('click', () => { // each answer opens and closes by itself
+    const open = b.closest('.faq__i').classList.toggle('is-open'); b.setAttribute('aria-expanded', open);
+  }));
   if (REAL) $$('a[href^="#"]').forEach(a => { const p = pathOf(a.getAttribute('href').slice(1)); if (p !== null) a.setAttribute('href', linkTo(a.getAttribute('href').slice(1))); });
 
   const reel = DATA.reel || {};

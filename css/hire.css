@@ -267,3 +267,5 @@ html[data-look="hire"] .foot { --sel-bg: #14110d; --sel-ink: #f4c247; }
 
 /* phones: a long title that grows on a tap must not widen the page */
 @media (max-width: 720px) { html[data-look="hire"] .view { overflow-x: clip; } }
+/* questions on the contact page: same columns as the rows above them */
+@media (min-width: 1081px) { html[data-look="hire"] .view--contact .faq__grid { grid-template-columns: calc(var(--lb) + 14%) minmax(0, 1fr); } }
