@@ -146,12 +146,13 @@ window.PORTFOLIO = {
      stats: put the number in the first quotes, like ['71K', 'views']; an empty one shows a dash. */
   people: [
     {
-      id: 'radhikaseth', category: 'personal', open: true, type: 'creator', title: 'Radhika Seth', client: '@RadhikaSethh', stat: '<b>151K+</b> views',
+      id: 'radhikaseth', category: 'personal', open: true, type: 'creator', title: 'Radhika Seth', client: '@RadhikaSethh', stat: '<b>175K+</b> views',
       role: 'Director and DOP', channel: 'https://www.youtube.com/@RadhikaSethh/videos', button: 'open her channel',
       videos: [
-        { title: 'Cooking with friends EP01: Vedant Lamba', link: 'https://youtu.be/1czCJ4qXkY4', poster: 'assets/radhika-cooking.jpg', stats: [['72K', 'views'], ['610', 'likes'], ['37', 'comments']] },
-        { title: 'Rad and Barfee’s Christmas Wonderland, home tour', link: 'https://youtu.be/oEWew6QluTU', poster: 'assets/radhika-christmas.jpg', stats: [['45K', 'views'], ['398', 'likes'], ['19', 'comments']] },
-        { title: 'Reddit has some thoughts about me…', link: 'https://youtu.be/rsQYN3eJVeY', poster: 'assets/radhika-reddit.jpg', stats: [['33K', 'views'], ['433', 'likes'], ['37', 'comments']] }
+        { title: 'Cooking with friends EP01: Vedant Lamba', link: 'https://youtu.be/1czCJ4qXkY4', poster: 'assets/radhika-cooking.jpg', stats: [['72K', 'views'], ['615', 'likes'], ['38', 'comments']] },
+        { title: 'Cooking with friends EP02: Vanshal D’Souza', link: 'https://youtu.be/GIwG0DGJPws', poster: 'assets/radhika-cooking2.jpg', stats: [['21K', 'views'], ['142', 'likes'], ['10', 'comments']] },
+        { title: 'Rad and Barfee’s Christmas Wonderland, home tour', link: 'https://youtu.be/oEWew6QluTU', poster: 'assets/radhika-christmas.jpg', stats: [['47K', 'views'], ['411', 'likes'], ['19', 'comments']] },
+        { title: 'Reddit has some thoughts about me…', link: 'https://youtu.be/rsQYN3eJVeY', poster: 'assets/radhika-reddit.jpg', stats: [['33K', 'views'], ['435', 'likes'], ['37', 'comments']] }
       ]
     },
     {
